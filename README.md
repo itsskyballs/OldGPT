@@ -1,49 +1,33 @@
 # OldGPT
 
-OldGPT is a lightweight Android WebView wrapper for opening ChatGPT on older Android devices.
+OldGPT is a minimal Android wrapper for ChatGPT. It embeds Mozilla GeckoView instead of relying on the device's Android System WebView.
 
 ## Build
-
-The project builds a debug APK with:
-
-```sh
-gradle --no-daemon :app:assembleDebug
-```
 
 Requirements:
 - JDK 17
 - Gradle 8.9
 - Android SDK Platform 35
 
-The GitHub Actions workflow builds the APK automatically on pushes to `main`. Download the **OldGPT-debug** artifact from the workflow run.
+Build an optimized release APK:
 
-## Project structure
-
-```
-OldGPT/
-├── app/
-│   ├── build.gradle
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/pususheen/lowpolychatgpt/MainActivity.java
-│       └── res/
-│           ├── layout/activity_main.xml
-│           └── values/
-│               ├── strings.xml
-│               └── styles.xml
-├── build.gradle
-├── gradle.properties
-└── settings.gradle
+```sh
+gradle --no-daemon :app:assembleRelease
 ```
 
-## Compatibility
+GitHub Actions builds the release APK automatically on pushes to `main`. Download the **OldGPT-GeckoView-ARMv7** artifact from the successful workflow run.
+
+## Compatibility and size
 
 - Minimum Android version: Android 4.4 (API 19).
-- Uses the Android System WebView installed on the device; no replacement browser engine is bundled.
-- ChatGPT may reject devices whose Android WebView is too old or unsupported. Update Android System WebView and Chrome where possible.
-- JavaScript and DOM storage are enabled for the ChatGPT website. Local file access and mixed content are disabled, and no JavaScript-to-native bridge is exposed.
-- HTTPS pages stay inside OldGPT. HTTP, telephone, and email links are handed to Android.
+- GeckoView 118 is bundled in the APK; the device's System WebView is not used.
+- The build targets 32-bit ARMv7 only to avoid bundling unused CPU architectures.
+- This is a single-page wrapper: no tabs, bookmarks, history, downloads, extensions, or browser toolbar.
+- GeckoView is a large native engine. Removing browser UI and other features reduces app overhead, but the engine itself remains the main part of the APK.
+- ChatGPT may change its browser requirements; compatibility with every old Android device is not guaranteed.
 
 ## License
 
-GNU General Public License v2.0. See [LICENSE](LICENSE).
+OldGPT source code is licensed under GNU GPL version 2 or (at your option) any later version. See [LICENSE](LICENSE).
+
+GeckoView is a separate third-party dependency licensed under the Mozilla Public License 2.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
