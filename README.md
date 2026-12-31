@@ -1,38 +1,42 @@
 # OldGPT
-**OldGPT** is a nostalgic chatting experience designed for older Android phones, allowing users to access ChatGPT on devices with outdated browsers and operating systems.
 
-You need to struct those source code files
+OldGPT is a lightweight Android WebView wrapper for opening ChatGPT on older Android devices.
 
-## Features:
-- Lightweight and optimized for older devices.
-- Embedded web browser for seamless ChatGPT interaction.
-- User-friendly interface for an enjoyable chatting experience.
+## Project structure
 
-## Open Source Collaboration 🤝
+```
+OldGPT/
+├── app/
+│   ├── build.gradle
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/pususheen/lowpolychatgpt/MainActivity.java
+│       └── res/
+│           ├── layout/activity_main.xml
+│           └── values/
+│               ├── strings.xml
+│               └── styles.xml
+├── build.gradle
+├── gradle.properties
+└── settings.gradle
+```
 
-**OldGPT** is an open-source project licensed under the [GNU General Public License (GPL) 2.0](https://github.com/stevenkiethanete/OldGPT/blob/main/LICENSE). We welcome contributions from the community! Whether you're passionate about improving the user interface, optimizing performance, or fixing bugs, your contributions are valuable.
+## Build requirements
 
-### How to Contribute:
-1. 🍴 Fork the repository.
-2. 👩‍💻 Make your changes in a feature branch.
-3. 📤 Push your changes to your fork.
-4. 🤲 Open a pull request.
+- Android Studio
+- Android SDK Platform 35
+- JDK 17
+- Android Gradle Plugin 8.7.3 and compatible Gradle 8.9+
+- Android 4.4 (API 19) or newer
 
-We appreciate the efforts of our contributors in making OldGPT better with each update. Let's build a nostalgic chatting experience together!
+Open the repository folder in Android Studio and sync the Gradle project. Then use **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
 
-## Getting Started:
-1. Clone the repository.
-2. Build and install the app on your Android device.
-3. Chat away on ChatGPT with the charm of old technology!
+## Compatibility
 
-## License:
-OldGPT is licensed under the [GNU General Public License (GPL) 2.0](https://github.com/stevenkiethanete/OldGPT/blob/main/LICENSE). See the [LICENSE](https://github.com/stevenkiethanete/OldGPT/blob/main/LICENSE) file for details.
+OldGPT uses the Android System WebView installed on the device. It does not spoof a modern browser user-agent or bundle a replacement browser engine. ChatGPT may reject devices whose Android WebView is too old or no longer supported. Update Android System WebView and Chrome where the device allows it.
 
-## Issues and Support:
-If you encounter any issues or have suggestions for improvement, feel free to file an issue on our [GitHub Issues](https://github.com/stevenkiethanete/OldGPT/issues) page.
+JavaScript and DOM storage are enabled because the ChatGPT website needs them. Local file access and mixed content are disabled, and the app does not expose a JavaScript-to-native bridge. HTTPS pages stay inside OldGPT; HTTP, telephone, and email links are handed to Android.
 
-Structure those source code because im lazy of typing folders you can see in the commit title
+## License
 
-You can ask me to make a OldGPT logo on my email(stevenkiethdurog100@gmail.com) here or ask for pull request
-
-Enjoy the nostalgic journey with OldGPT!
+GNU General Public License v2.0. See [LICENSE](LICENSE).
