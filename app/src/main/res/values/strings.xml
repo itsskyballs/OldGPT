@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OldGPT</string>
+    <string name="refresh">Refresh</string>
+    <string name="exit">Exit</string>
+    <string name="retry">Try again</string>
+    <string name="offline_title">Unable to load ChatGPT</string>
+    <string name="load_error">Check your internet connection or update Android System WebView, then try again.</string>
+    <string name="exit_title">Quit OldGPT?</string>
+    <string name="exit_message">You can continue chatting later.</string>
+    <string name="exit_yes">Quit</string>
+    <string name="exit_no">Cancel</string>
+</resources>
