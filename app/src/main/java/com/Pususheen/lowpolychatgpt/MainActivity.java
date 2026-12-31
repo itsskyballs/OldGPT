@@ -103,7 +103,7 @@ public final class MainActivity extends Activity {
                 return;
             }
             FileOutputStream output = new FileOutputStream(file, false);
-            output.write(value.getBytes(StandardCharsets.UTF_8));
+            output.write(value.getBytes(Charset.forName("UTF-8")));
             output.flush();
             output.close();
         } catch (IOException ignored) {
