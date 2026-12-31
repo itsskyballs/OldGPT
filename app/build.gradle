@@ -45,4 +45,5 @@ dependencies {
     implementation('org.mozilla.geckoview:geckoview-armeabi-v7a:118.0.20231009140911') {
         exclude group: 'org.yaml', module: 'snakeyaml'
     }
+    implementation 'org.yaml:snakeyaml:1.26:android'
 }
