@@ -14,7 +14,7 @@ import org.mozilla.geckoview.GeckoView;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import java.nio.charset.Charset;
 
 public final class MainActivity extends Activity {
     private static final String HOME_URL = "https://chatgpt.com/";
@@ -94,7 +94,7 @@ public final class MainActivity extends Activity {
                 int read = input.read(existing);
                 input.close();
                 if (read == existing.length
-                        && value.equals(new String(existing, StandardCharsets.UTF_8))) {
+                        && value.equals(new String(existing, Charset.forName("UTF-8")))) {
                     return;
                 }
             }
